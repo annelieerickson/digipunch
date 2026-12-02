@@ -1,0 +1,49 @@
+.ticket {
+  position: relative;
+  background: var(--tc);
+  -webkit-mask:
+    radial-gradient(circle var(--r) at 0 0, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% 0, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 0 100%, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% 100%, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 0 var(--ny), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% var(--ny), #0000 calc(100% - 0.5px), #000 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--r) at 0 0, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% 0, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 0 100%, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% 100%, #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 0 var(--ny), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--r) at 100% var(--ny), #0000 calc(100% - 0.5px), #000 100%);
+  mask-composite: intersect;
+}
+
+/* Inside of an outlined ticket: same circle centers, radius grown by the border. */
+.ticket-inner {
+  position: absolute;
+  inset: var(--b);
+  background: var(--tf);
+  --R: calc(var(--r) + var(--b));
+  --m: calc(-1 * var(--b));
+  --p: calc(100% + var(--b));
+  --nyi: calc(var(--ny) - var(--b));
+  -webkit-mask:
+    radial-gradient(circle var(--R) at var(--m) var(--m), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--m), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--m) var(--p), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--p), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--m) var(--nyi), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--nyi), #0000 calc(100% - 0.5px), #000 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--R) at var(--m) var(--m), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--m), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--m) var(--p), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--p), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--m) var(--nyi), #0000 calc(100% - 0.5px), #000 100%),
+    radial-gradient(circle var(--R) at var(--p) var(--nyi), #0000 calc(100% - 0.5px), #000 100%);
+  mask-composite: intersect;
+}
+
+.ticket-content { position: relative; }

@@ -1,0 +1,209 @@
+/* Punch card — all measurements are in design px on a 380 × 447 card,
+   taken from the team's mockup. */
+
+.pc {
+  --navy: #000e5b;
+  --lime: #c3e83e;
+  --red: #f20406;
+  width: 380px;
+  height: 447px;
+  perspective: 1400px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.pc *, .pc *::before, .pc *::after { box-sizing: border-box; }
+
+.pc-flipper {
+  all: unset;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.pc-flipper.is-flipped { transform: rotateY(180deg); }
+.pc-flipper:focus-visible { outline: 2px solid #0a84ff; outline-offset: 6px; border-radius: 8px; }
+
+.pc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16));
+}
+.pc-face--back { transform: rotateY(180deg); }
+
+/* Ticket silhouette (matches punch-card-shape.png): r=75 bites on all four
+   corners and a notch on each side, on a 1306 × 1536 box. */
+.pc-shape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1306 1536' preserveAspectRatio='none'%3E%3Cpath d='M75 0H1231A75 75 0 0 0 1306 75V1094A75 75 0 0 0 1306 1244V1461A75 75 0 0 0 1231 1536H75A75 75 0 0 0 0 1461V1244A75 75 0 0 0 0 1094V75A75 75 0 0 0 75 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1306 1536' preserveAspectRatio='none'%3E%3Cpath d='M75 0H1231A75 75 0 0 0 1306 75V1094A75 75 0 0 0 1306 1244V1461A75 75 0 0 0 1231 1536H75A75 75 0 0 0 0 1461V1244A75 75 0 0 0 0 1094V75A75 75 0 0 0 75 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ---------- brand row ---------- */
+.pc-brand { position: absolute; display: flex; align-items: center; }
+.pc-brand--front { left: 21px; top: 14px; }
+.pc-brand--back { left: 29px; top: 17px; }
+.pc-ames { width: 74px; height: auto; display: block; }
+.pc-x { color: var(--red); font-size: 18px; font-weight: 400; margin: 4px 7px 0 6px; line-height: 1; }
+.pc-digi { width: 127px; height: auto; display: block; margin-top: 3px; }
+.pc-brand--back .pc-digi { width: 129px; }
+.pc-brand--back .pc-x { margin: 4px 9px 0 7px; }
+
+.pc-count { position: absolute; right: 30px; top: 12px; text-align: center; }
+.pc-count-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; }
+.pc-count-value { color: var(--lime); font-size: 28px; font-weight: 600; line-height: 1; margin-top: 6px; }
+
+/* ---------- seasonal band ---------- */
+.pc-band {
+  position: absolute;
+  left: 0; right: 0; top: 62px; height: 180px;
+  background: var(--tex-front) center / 100% 100% no-repeat, var(--band);
+}
+.pc-band-title {
+  position: absolute; left: 18px; top: 14px;
+  color: var(--navy); font-size: 18.8px; line-height: 1;
+}
+.pc-days {
+  position: absolute; right: 10px; top: 11px;
+  height: 18px; padding: 0 7px;
+  display: flex; align-items: center; gap: 3px;
+  background: var(--navy); color: #fff; border-radius: 4px;
+  font-size: 11px; font-weight: 400; line-height: 1;
+}
+.pc-days b { color: var(--lime); font-weight: 600; }
+
+.pc-circle {
+  position: absolute;
+  width: 58px; height: 58px;
+  margin: -29px 0 0 -29px; /* left/top are circle centers */
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 24px; font-weight: 300;
+}
+.pc-hole {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 57px; height: auto;
+  /* nudged up-right so a sliver of the navy circle shows, like the mockup */
+  transform: translate(calc(-50% + 4px + var(--dx)), calc(-50% - 3px + var(--dy))) rotate(var(--r));
+  pointer-events: none;
+}
+.pc-hole--new { animation: pc-punch 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes pc-punch {
+  0% { opacity: 0; transform: translate(calc(-50% + 4px + var(--dx)), calc(-50% - 3px + var(--dy))) rotate(var(--r)) scale(0.2); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translate(calc(-50% + 4px + var(--dx)), calc(-50% - 3px + var(--dy))) rotate(var(--r)) scale(1); }
+}
+
+/* ---------- next challenge + reward ---------- */
+.pc-label { font-size: 12px; font-weight: 600; line-height: 1; }
+.pc-label-light { font-weight: 500; }
+.pc-big { color: var(--lime); font-size: 29.5px; font-weight: 400; line-height: 1.1; white-space: nowrap; }
+.pc-small { color: var(--lime); font-size: 12.4px; font-weight: 300; line-height: 1.15; }
+.pc-small--lg { font-size: 14px; }
+.pc-red { color: var(--red); }
+
+.pc-next { position: absolute; left: 32px; right: 32px; top: 250px; }
+.pc-next .pc-big { margin-top: 5px; }
+.pc-next .pc-small { margin-top: 2px; }
+
+.pc-dash {
+  position: absolute; left: 17px; right: 10px; top: 339px;
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg, rgba(196, 206, 255, 0.75) 0 6px, transparent 6px 10.5px);
+}
+
+.pc-reward { position: absolute; left: 32px; right: 32px; top: 366px; }
+.pc-reward .pc-big { margin-top: 4px; }
+.pc-reward .pc-small { margin-top: 0; }
+
+/* ---------- back ---------- */
+.pc-back-title {
+  position: absolute; left: 18px; top: 65px;
+  color: var(--lime); font-size: 18.6px; line-height: 1;
+}
+.pc-back-dates {
+  position: absolute; right: 19px; top: 61px;
+  text-align: right; font-size: 12.5px; font-weight: 300; line-height: 1.15;
+}
+.pc-back-days { color: var(--lime); }
+.pc-back-days b { font-weight: 600; }
+
+.pc-panel {
+  position: absolute; left: 12px; right: 14px; top: 94px; height: 308px;
+  border-radius: 10px;
+  background: var(--tex-back) center / 100% 100% no-repeat, var(--band);
+  color: var(--navy);
+  padding: 13px 13px 0 20px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.pc-row { display: flex; align-items: center; gap: 0; }
+.pc-row-num {
+  align-self: flex-start;
+  width: 17px; height: 17px; flex: none;
+  margin-top: 1.5px;
+  border-radius: 50%;
+  background: var(--navy); color: #fff;
+  display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 600;
+}
+.pc-row-text { flex: 1; min-width: 0; padding-left: 11px; }
+.pc-row-name { line-height: 1.1; }
+.pc-row-desc { font-size: 11.4px; font-weight: 400; line-height: 1.3; margin-top: 2px; max-width: 192px; }
+.pc-row:first-child .pc-row-desc { max-width: none; }
+.pc-pill {
+  flex: none; width: 71px; height: 17.5px; box-sizing: border-box;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11px; line-height: 1;
+}
+.pc-pill--punched { background: var(--navy); color: var(--lime); font-weight: 600; }
+.pc-pill--punched svg { width: 9px; height: 9px; }
+.pc-pill--open { background: #f4f4f6; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 400; }
+
+.pc-footer {
+  position: absolute; left: 0; right: 0; top: 413px;
+  text-align: center; font-size: 9.2px; font-weight: 300; line-height: 1;
+}
+
+/* little jolt when a punch lands */
+.pc--shake { animation: pc-shake 0.4s ease-out; }
+@keyframes pc-shake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 0 3px; }
+  55% { translate: 0 -1px; }
+}
+
+/* Bricolage Grotesque: business names on the back + all the green text on the
+   front (challenge + reward). Everything else is Outfit. */
+.pc-row-name,
+.pc-next .pc-big,
+.pc-next .pc-small,
+.pc-reward .pc-big,
+.pc-reward .pc-small {
+  font-family: 'Bricolage Grotesque', 'Outfit', system-ui, sans-serif;
+}
+.pc-row-name { font-weight: 800; }
+.pc-band-title, .pc-back-title { font-weight: 700; }
+.pc-reward .pc-big { font-size: 28.3px; }
+
+/* Descriptions never run past two lines, whatever the copy. */
+.pc-next .pc-small,
+.pc-row-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
