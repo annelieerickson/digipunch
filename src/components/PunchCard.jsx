@@ -117,7 +117,7 @@ function Back({ state, theme, dates }) {
           <div key={c.id} className="pc-row">
             <div className="pc-row-num">{i + 1}</div>
             <div className="pc-row-text">
-              <FitText className="pc-row-name" max={19} min={13}>{c.name}</FitText>
+              <FitText className="pc-row-name" max={17.5} min={13}>{c.name}</FitText>
               <div className="pc-row-desc">{c.description}</div>
             </div>
             {card.punches[i] ? (
@@ -134,7 +134,7 @@ function Back({ state, theme, dates }) {
         ))}
       </div>
 
-      <div className="pc-footer">Show this&nbsp; punch card at checkout. Challenges can be completed in any order.</div>
+      <div className="pc-footer">Show this punch card at checkout.<br />Challenges can be completed in any order.</div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 /* Punch card — all measurements are in design px on a 380 × 447 card,
-   taken from the team's mockup. */
+   taken from the team's mockup. The pass renders at ~0.945 in the phone, so
+   12.75px is the smallest size used (≈12px on screen, for legibility). */
 
 .pc {
   --navy: #000e5b;
@@ -59,7 +60,7 @@
 .pc-brand--back .pc-x { margin: 4px 9px 0 7px; }
 
 .pc-count { position: absolute; right: 30px; top: 12px; text-align: center; }
-.pc-count-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; }
+.pc-count-label { font-size: 12.75px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; }
 .pc-count-value { color: var(--lime); font-size: 28px; font-weight: 600; line-height: 1; margin-top: 6px; }
 
 /* ---------- seasonal band ---------- */
@@ -73,11 +74,11 @@
   color: var(--navy); font-size: 18.8px; line-height: 1;
 }
 .pc-days {
-  position: absolute; right: 10px; top: 11px;
-  height: 18px; padding: 0 7px;
+  position: absolute; right: 10px; top: 10px;
+  height: 20px; padding: 0 7px;
   display: flex; align-items: center; gap: 3px;
   background: var(--navy); color: #fff; border-radius: 4px;
-  font-size: 11px; font-weight: 400; line-height: 1;
+  font-size: 12.75px; font-weight: 400; line-height: 1;
 }
 .pc-days b { color: var(--lime); font-weight: 600; }
 
@@ -107,10 +108,10 @@
 }
 
 /* ---------- next challenge + reward ---------- */
-.pc-label { font-size: 12px; font-weight: 600; line-height: 1; }
+.pc-label { font-size: 12.75px; font-weight: 600; line-height: 1; }
 .pc-label-light { font-weight: 500; }
 .pc-big { color: var(--lime); font-size: 29.5px; font-weight: 400; line-height: 1.1; white-space: nowrap; }
-.pc-small { color: var(--lime); font-size: 12.4px; font-weight: 300; line-height: 1.15; }
+.pc-small { color: var(--lime); font-size: 12.75px; font-weight: 300; line-height: 1.15; }
 .pc-small--lg { font-size: 14px; }
 .pc-red { color: var(--red); }
 .pc .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -136,46 +137,45 @@
 }
 .pc-back-dates {
   position: absolute; right: 19px; top: 61px;
-  text-align: right; font-size: 12.5px; font-weight: 300; line-height: 1.15;
+  text-align: right; font-size: 12.75px; font-weight: 300; line-height: 1.15;
 }
 .pc-back-days { color: var(--lime); }
 .pc-back-days b { font-weight: 600; }
 
 .pc-panel {
-  position: absolute; left: 12px; right: 14px; top: 94px; height: 308px;
+  position: absolute; left: 12px; right: 14px; top: 92px; height: 308px;
   border-radius: 10px;
   background: var(--tex-back) center / 100% 100% no-repeat, var(--band);
   color: var(--navy);
-  padding: 13px 13px 0 20px;
-  display: flex; flex-direction: column; gap: 9px;
+  padding: 10px 11px 0 16px;
+  display: flex; flex-direction: column; gap: 7px;
 }
 .pc-row { display: flex; align-items: center; gap: 0; }
 .pc-row-num {
   align-self: flex-start;
-  width: 17px; height: 17px; flex: none;
-  margin-top: 1.5px;
+  width: 20px; height: 20px; flex: none;
+  margin-top: 0;
   border-radius: 50%;
   background: var(--navy); color: #fff;
   display: grid; place-items: center;
-  font-size: 9.5px; font-weight: 600;
+  font-size: 12.75px; font-weight: 600;
 }
-.pc-row-text { flex: 1; min-width: 0; padding-left: 11px; }
+.pc-row-text { flex: 1; min-width: 0; padding: 0 6px 0 10px; }
 .pc-row-name { line-height: 1.1; }
-.pc-row-desc { font-size: 11.4px; font-weight: 400; line-height: 1.3; margin-top: 2px; max-width: 192px; }
-.pc-row:first-child .pc-row-desc { max-width: none; }
+.pc-row-desc { font-size: 12.75px; font-weight: 400; line-height: 1.2; margin-top: 1px; }
 .pc-pill {
-  flex: none; width: 71px; height: 17.5px; box-sizing: border-box;
+  flex: none; width: 76px; height: 21px; box-sizing: border-box;
   border-radius: 4px;
   display: flex; align-items: center; justify-content: center; gap: 3px;
-  font-size: 11px; line-height: 1;
+  font-size: 12.75px; line-height: 1;
 }
 .pc-pill--punched { background: var(--navy); color: var(--lime); font-weight: 600; }
-.pc-pill--punched svg { width: 9px; height: 9px; }
+.pc-pill--punched svg { width: 10px; height: 10px; }
 .pc-pill--open { background: #f4f4f6; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 400; }
 
 .pc-footer {
-  position: absolute; left: 0; right: 0; top: 413px;
-  text-align: center; font-size: 9.2px; font-weight: 300; line-height: 1;
+  position: absolute; left: 30px; right: 30px; top: 405px;
+  text-align: center; font-size: 12.75px; font-weight: 300; line-height: 1.2;
 }
 
 /* little jolt when a punch lands */
