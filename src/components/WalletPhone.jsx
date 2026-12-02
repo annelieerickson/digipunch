@@ -3,7 +3,6 @@ import PunchCard from './PunchCard.jsx';
 import './WalletPhone.css';
 
 const PHONE_W = 417;
-const PHONE_H = 876;
 
 /** Scale factor that fits the phone inside its container. */
 function useFitScale(ref) {
@@ -12,9 +11,11 @@ function useFitScale(ref) {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      // leave room for the side buttons that stick out
-      setScale(Math.min(1, (width - 16) / (PHONE_W + 8), height / PHONE_H));
+      const { width } = entry.contentRect;
+      // Fit by width only. Shrinking to fit the window height would cancel out
+      // browser zoom, so text could never be enlarged (WCAG 1.4.4); on short
+      // windows the page scrolls instead. 16/8 leave room for the side buttons.
+      setScale(Math.min(1, (width - 16) / (PHONE_W + 8)));
     });
     ro.observe(el);
     return () => ro.disconnect();

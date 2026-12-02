@@ -113,6 +113,7 @@
 .pc-small { color: var(--lime); font-size: 12.4px; font-weight: 300; line-height: 1.15; }
 .pc-small--lg { font-size: 14px; }
 .pc-red { color: var(--red); }
+.pc .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .pc-next { position: absolute; left: 32px; right: 32px; top: 250px; }
 .pc-next .pc-big { margin-top: 5px; }

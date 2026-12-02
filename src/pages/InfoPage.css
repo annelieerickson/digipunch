@@ -37,6 +37,7 @@
 .da-tools { display: flex; align-items: center; gap: 16px; }
 .da-search { display: flex; align-items: center; gap: 8px; background: #f1f1f3; border-radius: 3px; padding: 0 12px; height: 38px; width: 200px; color: #555; }
 .da-search input { all: unset; flex: 1; font-size: 14px; min-width: 0; }
+.da-search input::placeholder { color: #595959; }
 .da-heart { color: #c8102e; }
 
 /* ---------- decorative swoosh ---------- */
@@ -94,7 +95,7 @@
   border: 2px solid var(--line); border-radius: 0; background: #fff; outline: none;
   transition: border-color 0.15s;
 }
-.signup-grid input::placeholder { color: #9b9b9b; }
+.signup-grid input::placeholder { color: #6b6b6b; }
 .signup-grid input:focus { border-color: var(--navy); }
 .btn-red {
   display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box;
@@ -134,9 +135,12 @@
 .loc {
   flex: none; width: var(--w); box-sizing: border-box;
   border: 3px solid var(--red); background: #fff; padding: 14px 14px 20px;
-  cursor: pointer; transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s, box-shadow 0.4s;
-  opacity: 0.6;
+  cursor: pointer; transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.4s;
 }
+/* Side cards recede via the photo only — fading the whole card dropped the text below WCAG contrast. */
+.loc .loc-img { transition: opacity 0.4s; }
+.loc:not(.is-active) .loc-img { opacity: 0.55; }
+.loc:not(.is-active) { border-color: #d9a3a7; }
 .loc.is-active { transform: scale(1.1); opacity: 1; box-shadow: 0 18px 40px -18px rgba(0, 14, 91, 0.35); cursor: default; }
 .loc-img { aspect-ratio: 4 / 3; background: #dcdcdc; color: #b2b2b2; display: grid; place-items: center; overflow: hidden; }
 .loc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }

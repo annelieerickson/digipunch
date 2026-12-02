@@ -18,7 +18,7 @@ function Header({ side }) {
   return (
     <div className={`pc-brand pc-brand--${side}`}>
       <img className="pc-ames" src={amesLogo} alt="Discover Ames" draggable="false" />
-      <span className="pc-x">x</span>
+      <span className="pc-x" aria-hidden="true">x</span>
       <img className="pc-digi" src={digiPunchLogo} alt="digiPunch" draggable="false" />
     </div>
   );
@@ -88,7 +88,7 @@ function Front({ state, theme, dates, justPunched }) {
 
       <div className="pc-reward">
         <div className="pc-label">
-          REWARD <span className="pc-red">-</span> <span className="pc-label-light">Collect {card.punches.length} punches to redeem</span>
+          REWARD <span className="pc-red" aria-hidden="true">-</span> <span className="pc-label-light">Collect {card.punches.length} punches to redeem</span>
         </div>
         <div className="pc-big">{reward.title}</div>
         <div className="pc-small pc-small--lg">At {reward.business}</div>
@@ -105,7 +105,7 @@ function Back({ state, theme, dates }) {
       <div className="pc-back-title">{SEASONS[card.season].label} Challenges</div>
       <div className="pc-back-dates">
         <div>
-          {dates.range.split(' - ')[0]} <span className="pc-red">-</span> {dates.range.split(' - ')[1]}
+          {dates.range.split(' - ')[0]} <span className="pc-red" aria-hidden="true">-</span><span className="sr-only">to</span> {dates.range.split(' - ')[1]}
         </div>
         <div className="pc-back-days">
           <b>{dates.daysLeft}</b> days left
