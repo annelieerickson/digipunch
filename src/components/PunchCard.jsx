@@ -139,6 +139,11 @@ function Back({ state, theme, dates }) {
   );
 }
 
+// Absolute URL for a file in public/. url() inside a CSS variable resolves
+// against the stylesheet that uses it (dist/assets/ on GitHub Pages), so a
+// relative path would point at the wrong folder once deployed.
+const assetUrl = (path) => new URL(`${import.meta.env.BASE_URL}${path}`, document.baseURI).href;
+
 /**
  * The digiPunch pass. Renders at its 380 × 447 design size; scale it with
  * the `scale` prop (uses CSS zoom so layout and clicks stay correct).
@@ -147,8 +152,8 @@ export default function PunchCard({ state, flipped, onFlip, justPunched, scale =
   const s = SEASONS[state.card.season];
   const theme = {
     '--band': s.band,
-    '--tex-front': `url("${import.meta.env.BASE_URL}${s.front}")`,
-    '--tex-back': `url("${import.meta.env.BASE_URL}${s.back}")`,
+    '--tex-front': `url("${assetUrl(s.front)}")`,
+    '--tex-back': `url("${assetUrl(s.back)}")`,
   };
   const dates = seasonDates(state.card.season);
 
