@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import WalletPhone from './components/WalletPhone.jsx';
-import Placeholder from './components/Placeholder.jsx';
+import GalleryPage from './pages/GalleryPage.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import MyCardPage from './pages/MyCardPage.jsx';
 import { useCard } from './useCard.js';
@@ -116,9 +116,7 @@ export default function App() {
         {view === 'card' && <CardView state={state} />}
         {view === 'info' && <InfoPage onCheck={() => setView('my-card')} />}
         {view === 'my-card' && <MyCardPage state={state} />}
-        {view === 'gallery' && (
-          <Placeholder title="Gallery" note="Posters, stickers and marketing images will live here." />
-        )}
+        {view === 'gallery' && <GalleryPage />}
       </main>
     </div>
   );
